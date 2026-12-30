@@ -6,7 +6,7 @@ import { useState } from "react";
 
 // Replace this file with the supplied PDF. Keep the filename to avoid changing the component.
 const PDF_SRC = "/letters/jetintel-letter.pdf";
-const DEFAULT_PUBLIC_PATH = "/letter/appreciation-7f4c9a2d";
+const DEFAULT_PUBLIC_PATH = "/letter/winners-youth-corpers-fellowship-7f4c9a2d";
 
 export default function EnvelopeExperience({ publicPath = DEFAULT_PUBLIC_PATH }) {
   const [stage, setStage] = useState("sealed");
@@ -45,6 +45,7 @@ export default function EnvelopeExperience({ publicPath = DEFAULT_PUBLIC_PATH })
         {stage !== "revealed" ? (
           <motion.div key="envelope-stage" className="envelope-stage" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={transition}>
             <div className="sealed-content">
+            <p className="organization-name">Winners Youth Corpers Fellowship</p>
             <button type="button" className="envelope-button" onClick={openEnvelope} disabled={isBusy} aria-label={isBusy ? "Opening your letter" : "Open your letter"}>
               <span className="envelope-hint"><Sparkles size={14} />{isBusy ? "Opening your letter" : "You’ve received a letter"}</span>
               <span className="envelope-scene">

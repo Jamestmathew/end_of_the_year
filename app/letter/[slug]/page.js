@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import EnvelopeExperience from "../../components/EnvelopeExperience";
 
-const PUBLIC_LETTER_SLUG = "appreciation-7f4c9a2d";
+const PUBLIC_LETTER_SLUG = "winners-youth-corpers-fellowship-7f4c9a2d";
+const LEGACY_LETTER_SLUG = "appreciation-7f4c9a2d";
 
 export function generateStaticParams() {
-  return [{ slug: PUBLIC_LETTER_SLUG }];
+  return [{ slug: PUBLIC_LETTER_SLUG }, { slug: LEGACY_LETTER_SLUG }];
 }
 
 export const metadata = {
@@ -14,7 +15,7 @@ export const metadata = {
 
 export default async function PublicLetterPage({ params }) {
   const { slug } = await params;
-  if (slug !== PUBLIC_LETTER_SLUG) notFound();
+  if (slug !== PUBLIC_LETTER_SLUG && slug !== LEGACY_LETTER_SLUG) notFound();
 
-  return <main className="letter-app"><EnvelopeExperience publicPath={`/letter/${slug}`} /></main>;
+  return <main className="letter-app"><EnvelopeExperience publicPath={`/letter/${PUBLIC_LETTER_SLUG}`} /></main>;
 }

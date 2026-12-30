@@ -14,7 +14,7 @@ export default function EnvelopeExperience({ publicPath = DEFAULT_PUBLIC_PATH })
   const reduceMotion = useReducedMotion();
   const isBusy = stage === "opening";
   const shareUrl = typeof window === "undefined" ? publicPath : `${window.location.origin}${publicPath}`;
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`You've received a letter: ${shareUrl}`)}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`You've received a letter from Winners Youth Corpers Fellowship: ${shareUrl}`)}`;
 
   const openEnvelope = () => {
     if (stage !== "sealed") return;
@@ -64,8 +64,8 @@ export default function EnvelopeExperience({ publicPath = DEFAULT_PUBLIC_PATH })
           <motion.div key="letter-stage" className="letter-stage" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={transition}>
             <div className="letter-toolbar"><button type="button" className="back-link letter-back" onClick={closeLetter}><ArrowLeft size={15} />Back to envelope</button><button type="button" className="letter-close" onClick={closeLetter} aria-label="Close letter"><X size={16} /></button></div>
             <motion.div className="pdf-frame" initial={{ y: 38, scale: 0.96 }} animate={{ y: 0, scale: 1 }} transition={{ ...transition, duration: reduceMotion ? 0.01 : 0.8 }}>
-              <iframe src={`${PDF_SRC}#view=FitH&toolbar=0&navpanes=0`} title="JetIntel Letters letter" loading="eager" />
-              <div className="pdf-fallback"><FileText size={24} /><strong>Your letter PDF goes here</strong><span>Place the supplied file at <code>public/letters/jetintel-letter.pdf</code>.</span></div>
+              <iframe src={`${PDF_SRC}#view=FitH&toolbar=0&navpanes=0`} title="Winners Youth Corpers Fellowship letter" loading="eager" />
+              <div className="pdf-fallback"><FileText size={24} /><strong>Winners Youth Corpers Fellowship letter</strong><span>Place the supplied file at <code>public/letters/jetintel-letter.pdf</code>.</span></div>
             </motion.div>
             <div className="letter-actions"><a className="letter-download" href={PDF_SRC} download="Gideonites_End_of_Year_Appreciation_Letter.pdf"><Download size={14} />Download PDF</a></div>
             <p className="letter-mobile-note"><RotateCcw size={13} />Pinch or scroll to read the full letter</p>

@@ -8,8 +8,8 @@ export function generateStaticParams() {
 }
 
 export const metadata = {
-  title: "You’ve received a letter | JetIntel Letters",
-  description: "Open your letter from JetIntel Letters.",
+  title: "You’ve received a letter | Winners Youth Corpers Fellowship",
+  description: "Open your letter from Winners Youth Corpers Fellowship.",
 };
 
 export default async function PublicLetterPage({ params }) {

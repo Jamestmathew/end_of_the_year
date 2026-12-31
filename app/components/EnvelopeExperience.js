@@ -5,7 +5,7 @@ import { ArrowLeft, Download, FileText, RotateCcw, Sparkles, X } from "lucide-re
 import { useState } from "react";
 
 // Replace this file with the supplied PDF. Keep the filename to avoid changing the component.
-const PDF_SRC = "/letters/jetintel-letter.pdf";
+const PDF_SRC = "/letters/Gideonites_Official_End_of_Year_Letter_Signed.pdf";
 const DEFAULT_PUBLIC_PATH = "/letter/winners-youth-corpers-fellowship-7f4c9a2d";
 
 export default function EnvelopeExperience({ publicPath = DEFAULT_PUBLIC_PATH }) {
@@ -66,9 +66,9 @@ export default function EnvelopeExperience({ publicPath = DEFAULT_PUBLIC_PATH })
             <div className="letter-toolbar"><button type="button" className="back-link letter-back" onClick={closeLetter}><ArrowLeft size={15} />Back to envelope</button><button type="button" className="letter-close" onClick={closeLetter} aria-label="Close letter"><X size={16} /></button></div>
             <motion.div className="pdf-frame" initial={{ y: 38, scale: 0.96 }} animate={{ y: 0, scale: 1 }} transition={{ ...transition, duration: reduceMotion ? 0.01 : 0.8 }}>
               <iframe src={`${PDF_SRC}#view=FitH&toolbar=0&navpanes=0`} title="Winners Youth Corpers Fellowship letter" loading="eager" />
-              <div className="pdf-fallback"><FileText size={24} /><strong>Winners Youth Corpers Fellowship letter</strong><span>Place the supplied file at <code>public/letters/jetintel-letter.pdf</code>.</span></div>
+              <div className="pdf-fallback"><FileText size={24} /><strong>Winners Youth Corpers Fellowship letter</strong><span>Signed appreciation letter PDF.</span></div>
             </motion.div>
-            <div className="letter-actions"><a className="letter-download" href={PDF_SRC} download="Gideonites_End_of_Year_Appreciation_Letter.pdf"><Download size={14} />Download PDF</a></div>
+            <div className="letter-actions"><a className="letter-download" href={PDF_SRC} download="Gideonites_Official_End_of_Year_Letter_Signed.pdf"><Download size={14} />Download PDF</a></div>
             <p className="letter-mobile-note"><RotateCcw size={13} />Pinch or scroll to read the full letter</p>
           </motion.div>
         )}
